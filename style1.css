@@ -1,0 +1,130 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  background: #f4f4f4;
+  color: #333;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+
+.filters {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.filters input[type="radio"] {
+  display: none;
+}
+
+.filters label {
+  display: inline-block;
+  cursor: pointer;
+  padding: 8px 16px;
+  background: #ddd;
+  margin: 0 5px;
+  border-radius: 4px;
+  transition: background 0.3s;
+  user-select: none;
+}
+
+.filters label:hover {
+  background: #ccc;
+}
+
+
+.filters input[type="radio"]:checked + label {
+  background: #333;
+  color: #fff;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+
+.card {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  position: relative;
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.03);
+}
+
+
+.card img {
+  width: 100%;
+  display: block;
+  height: 180px;
+  object-fit: cover;
+}
+
+
+.card-info {
+  padding: 15px;
+}
+
+.card-info h3 {
+  margin: 0 0 8px;
+  font-size: 1.2em;
+}
+
+.card-info .tag {
+  display: inline-block;
+  background: #eee;
+  color: #666;
+  padding: 3px 8px;
+  font-size: 0.85em;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+
+.card-info .overlay {
+  font-size: 0.9em;
+  color: #555;
+}
+
+.gallery .card {
+  display: none;
+}
+
+.filters:has(#all:checked) ~ .gallery .card {
+  display: block;
+}
+
+.filters:has(#landscapes:checked) ~ .gallery .landscapes {
+  display: block;
+}
+
+.filters:has(#portraits:checked) ~ .gallery .portraits {
+  display: block;
+}
+
+.filters:has(input:checked) ~ .gallery .card:not(.landscapes, .portraits, .architecture) {
+  display: none;
+}
+
+.filters:has(#architecture:checked) ~ .gallery .architecture {
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .card img {
+    height: 140px;
+  }
+}
